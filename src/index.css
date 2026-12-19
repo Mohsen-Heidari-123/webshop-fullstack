@@ -372,3 +372,128 @@ body {
   font-size: 13px;
   text-align: center;
 }
+
+/* ---------- Header: höger sida ---------- */
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.user-email {
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+/* "Logga in" och "Logga ut" ser ut som enkla textlänkar. */
+.login-link,
+.logout-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 10px;
+  border: none;
+  background: transparent;
+  color: #cbd5e1;
+  font-size: 15px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.login-link:hover,
+.logout-button:hover {
+  color: #ffffff;
+}
+
+/* ---------- Inloggningssidan ---------- */
+.auth-card {
+  max-width: 440px;
+  margin: 32px auto;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 16px;
+}
+
+.auth-card h1 {
+  font-size: 26px;
+}
+
+/* De två flikarna i en mörk ram. */
+.auth-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 6px;
+  background: #0f172a;
+  border-radius: 14px;
+}
+
+.auth-tab {
+  flex: 1;
+  min-height: 44px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: #cbd5e1;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Den valda fliken är orange. */
+.auth-tab.active {
+  background: #f59e0b;
+  color: #0f172a;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 14px;
+  color: #cbd5e1;
+}
+
+.field input {
+  height: 48px;
+  padding: 0 14px;
+  border: 1px solid #475569;
+  border-radius: 10px;
+  background: #0f172a;
+  color: #f1f5f9;
+  font-size: 16px;
+}
+
+.field-hint {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.form-error {
+  color: #f87171;
+  font-size: 14px;
+}
+
+/* Skicka-knappen är en <button>, så vi tar bort standardramen. */
+.auth-submit {
+  width: 100%;
+  border: none;
+  cursor: pointer;
+}
+
+.auth-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

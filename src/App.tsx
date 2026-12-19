@@ -12,7 +12,7 @@ import ProductList from "./components/ProductList";
 import Cart from "./components/Cart";
 // NYTT: rutan som visas när man lägger något i korgen.
 import Toast from "./components/Toast";
-
+import LoginPage from "./pages/LoginPage";
 // Läser sparad korg från localStorage. Samma idé som loadCart i vanilla.
 function loadCart(): CartItem[] {
   const saved = localStorage.getItem("cart");
@@ -195,6 +195,13 @@ function App() {
             }
           />
 
+
+          {/* NYTT: inloggnings- och registreringssidan. */}
+          <Route path="/login" element={<LoginPage />} />
+
+          {/* NYTT: tillfällig kassa-sida. Den byggs på riktigt i ett senare steg. */}
+          <Route path="/checkout" element={<p>Kassan byggs i nästa steg.</p>} />
+          
           {/* NYTT: tillfällig kassa-sida. Den byggs på riktigt i ett senare steg. */}
           <Route path="/checkout" element={<p>Kassan byggs i nästa steg.</p>} />
         </Routes>
