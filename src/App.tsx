@@ -1,9 +1,10 @@
 // useState = Reacts minne. useEffect = kod som körs när något har ändrats.
 import { useState, useEffect } from "react";
 
+// Routes och Route väljer vilken sida som visas. Link är en klickbar länk.
+import { Routes, Route, Link } from "react-router-dom";
+
 import type { CartItem, Product } from "./types";
-// BORTTAGEN: import { products } from "./data/products";
-// Produkterna kommer nu från API:t istället för från en fast lista.
 
 import Header from "./components/Header";
 import SearchBar from "./components/SearchBar";
@@ -26,17 +27,17 @@ function App() {
   // STATE 2: texten i sökrutan. Börjar tom.
   const [search, setSearch] = useState("");
 
-  // NYTT STATE 3: produkterna från API:t. Börjar som en tom lista
+  // STATE 3: produkterna från API:t. Börjar som en tom lista
   // tills svaret från servern har kommit.
   const [products, setProducts] = useState<Product[]>([]);
 
-  // NYTT STATE 4: true medan vi väntar på servern, false när vi är klara.
+  // STATE 4: true medan vi väntar på servern, false när vi är klara.
   const [loading, setLoading] = useState(true);
 
-  // NYTT STATE 5: ett felmeddelande, eller null om allt gick bra.
+  // STATE 5: ett felmeddelande, eller null om allt gick bra.
   const [error, setError] = useState<string | null>(null);
 
-  // NYTT: hämta produkterna från API:t.
+  // Hämta produkterna från API:t.
   // [] i slutet betyder: kör bara EN gång, när sidan laddas första gången.
   useEffect(() => {
     // Funktionen i useEffect får inte vara async själv,
@@ -111,22 +112,45 @@ function App() {
 
   return (
     <>
+      {/* Headern ligger utanför Routes, så den syns på ALLA sidor. */}
       <Header count={count} />
 
       <main className="container">
-        {/* Vi skickar ner data och funktioner till barnen som props. */}
-        <SearchBar value={search} onChange={setSearch} />
+        {/* Routes väljer vilken sida som visas, beroende på adressen. */}
+        <Routes>
+          {/* Adressen "/" = startsidan: sökruta och produkter. */}
+          <Route
+            path="/"
+            element={
+              <>
+                <SearchBar value={search} onChange={setSearch} />
 
-        {/* NYTT: visa text medan vi väntar, eller om något gick fel. */}
-        {loading && <p>Laddar produkter...</p>}
-        {error && <p>{error}</p>}
+                {/* Visa text medan vi väntar, eller om något gick fel. */}
+                {loading && <p>Laddar produkter...</p>}
+                {error && <p>{error}</p>}
 
-        {/* NYTT: visa produkterna först när vi är klara och det inte blev fel. */}
-        {!loading && !error && (
-          <ProductList products={filteredProducts} onAdd={addToCart} />
-        )}
+                {/* Visa produkterna först när vi är klara och det inte blev fel. */}
+                {!loading && !error && (
+                  <ProductList products={filteredProducts} onAdd={addToCart} />
+                )}
+              </>
+            }
+          />
 
-        <Cart items={cart} total={total} onRemove={removeFromCart} />
+          {/* Adressen "/cart" = varukorgssidan.
+              Cart ligger inte längre på startsidan. */}
+          <Route
+            path="/cart"
+            element={
+              <>
+                <Cart items={cart} total={total} onRemove={removeFromCart} />
+                <Link to="/" className="back-link">
+                  ← Fortsätt handla
+                </Link>
+              </>
+            }
+          />
+        </Routes>
       </main>
     </>
   );
