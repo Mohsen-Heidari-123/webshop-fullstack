@@ -2,7 +2,8 @@
 import { useState, useEffect } from "react";
 
 import type { CartItem, Product } from "./types";
-import { products } from "./data/products";
+// BORTTAGEN: import { products } from "./data/products";
+// Produkterna kommer nu från API:t istället för från en fast lista.
 
 import Header from "./components/Header";
 import SearchBar from "./components/SearchBar";
@@ -24,6 +25,49 @@ function App() {
 
   // STATE 2: texten i sökrutan. Börjar tom.
   const [search, setSearch] = useState("");
+
+  // NYTT STATE 3: produkterna från API:t. Börjar som en tom lista
+  // tills svaret från servern har kommit.
+  const [products, setProducts] = useState<Product[]>([]);
+
+  // NYTT STATE 4: true medan vi väntar på servern, false när vi är klara.
+  const [loading, setLoading] = useState(true);
+
+  // NYTT STATE 5: ett felmeddelande, eller null om allt gick bra.
+  const [error, setError] = useState<string | null>(null);
+
+  // NYTT: hämta produkterna från API:t.
+  // [] i slutet betyder: kör bara EN gång, när sidan laddas första gången.
+  useEffect(() => {
+    // Funktionen i useEffect får inte vara async själv,
+    // så vi skapar en async-funktion inuti och anropar den.
+    async function fetchProducts() {
+      try {
+        // await = vänta tills servern har svarat.
+        const response = await fetch("http://localhost:3000/products");
+
+        // response.ok är false om servern svarade med fel (till exempel 500).
+        if (!response.ok) {
+          throw new Error("Servern svarade med fel");
+        }
+
+        // Gör om svaret från text till en lista med objekt.
+        const data: Product[] = await response.json();
+
+        // Spara listan i state. Då ritas sidan om med produkterna.
+        setProducts(data);
+      } catch {
+        // Något gick fel (servern är avstängd, fel adress och så vidare).
+        setError("Kunde inte hämta produkterna. Är servern igång?");
+      } finally {
+        // finally körs alltid, oavsett om det gick bra eller inte.
+        // Nu väntar vi inte längre.
+        setLoading(false);
+      }
+    }
+
+    fetchProducts();
+  }, []);
 
   // Varje gång cart ändras sparas den i localStorage.
   // [cart] i slutet betyder: kör bara när cart har ändrats.
@@ -72,7 +116,16 @@ function App() {
       <main className="container">
         {/* Vi skickar ner data och funktioner till barnen som props. */}
         <SearchBar value={search} onChange={setSearch} />
-        <ProductList products={filteredProducts} onAdd={addToCart} />
+
+        {/* NYTT: visa text medan vi väntar, eller om något gick fel. */}
+        {loading && <p>Laddar produkter...</p>}
+        {error && <p>{error}</p>}
+
+        {/* NYTT: visa produkterna först när vi är klara och det inte blev fel. */}
+        {!loading && !error && (
+          <ProductList products={filteredProducts} onAdd={addToCart} />
+        )}
+
         <Cart items={cart} total={total} onRemove={removeFromCart} />
       </main>
     </>
