@@ -1,8 +1,8 @@
 // useState = Reacts minne. useEffect = kod som körs när något har ändrats.
 import { useState, useEffect } from "react";
 
-// Routes och Route väljer vilken sida som visas. Link är en klickbar länk.
-import { Routes, Route, Link } from "react-router-dom";
+// Routes och Route väljer vilken sida som visas.
+import { Routes, Route } from "react-router-dom";
 
 import type { CartItem, Product } from "./types";
 
@@ -10,6 +10,8 @@ import Header from "./components/Header";
 import SearchBar from "./components/SearchBar";
 import ProductList from "./components/ProductList";
 import Cart from "./components/Cart";
+// NYTT: rutan som visas när man lägger något i korgen.
+import Toast from "./components/Toast";
 
 // Läser sparad korg från localStorage. Samma idé som loadCart i vanilla.
 function loadCart(): CartItem[] {
@@ -36,6 +38,10 @@ function App() {
 
   // STATE 5: ett felmeddelande, eller null om allt gick bra.
   const [error, setError] = useState<string | null>(null);
+
+  // NYTT STATE 6: produkten som just lades till (visas i Toast-rutan).
+  // null = ingen ruta visas.
+  const [notice, setNotice] = useState<{ name: string } | null>(null);
 
   // Hämta produkterna från API:t.
   // [] i slutet betyder: kör bara EN gång, när sidan laddas första gången.
@@ -76,6 +82,22 @@ function App() {
     localStorage.setItem("cart", JSON.stringify(cart));
   }, [cart]);
 
+  // NYTT: stäng Toast-rutan automatiskt efter 4 sekunder.
+  // Körs varje gång notice ändras.
+  useEffect(() => {
+    // Ingen ruta visas: inget att göra.
+    if (notice === null) {
+      return;
+    }
+
+    // setTimeout kör koden efter 4000 millisekunder (4 sekunder).
+    const timer = setTimeout(() => setNotice(null), 4000);
+
+    // Städfunktionen körs innan nästa gång, eller när sidan stängs.
+    // Då avbryts den gamla timern, så att den inte stänger en ny ruta för tidigt.
+    return () => clearTimeout(timer);
+  }, [notice]);
+
   // Samma filter som i vanilla: behåll produkter vars namn innehåller sökordet.
   const filteredProducts = products.filter((product) =>
     product.name.toLowerCase().includes(search.toLowerCase())
@@ -99,6 +121,24 @@ function App() {
       // ...previous = kopiera allt som redan finns.
       return [...previous, { ...product, quantity: 1 }];
     });
+
+    // NYTT: visa rutan "... lades i varukorgen".
+    // Ett nytt objekt varje gång gör att timern startar om.
+    setNotice({ name: product.name });
+  }
+
+  // NYTT: ändra antalet på en rad. change är 1 (plus) eller -1 (minus).
+  function changeQuantity(id: number, change: number) {
+    setCart((previous) =>
+      previous
+        // Steg 1: ändra antalet på raden med rätt id, lämna de andra orörda.
+        .map((item) =>
+          item.id === id ? { ...item, quantity: item.quantity + change } : item
+        )
+        // Steg 2: behåll bara rader med minst 1 st.
+        // Trycker man minus på 1 försvinner raden alltså.
+        .filter((item) => item.quantity > 0)
+    );
   }
 
   // Ta bort en rad ur korgen. filter behåller alla utom raden med rätt id.
@@ -114,6 +154,11 @@ function App() {
     <>
       {/* Headern ligger utanför Routes, så den syns på ALLA sidor. */}
       <Header count={count} />
+
+      {/* NYTT: Toast ligger också utanför Routes. Visas bara om notice finns. */}
+      {notice && (
+        <Toast productName={notice.name} onClose={() => setNotice(null)} />
+      )}
 
       <main className="container">
         {/* Routes väljer vilken sida som visas, beroende på adressen. */}
@@ -137,19 +182,21 @@ function App() {
             }
           />
 
-          {/* Adressen "/cart" = varukorgssidan.
-              Cart ligger inte längre på startsidan. */}
+          {/* Adressen "/cart" = varukorgssidan. */}
           <Route
             path="/cart"
             element={
-              <>
-                <Cart items={cart} total={total} onRemove={removeFromCart} />
-                <Link to="/" className="back-link">
-                  ← Fortsätt handla
-                </Link>
-              </>
+              <Cart
+                items={cart}
+                total={total}
+                onRemove={removeFromCart}
+                onChangeQuantity={changeQuantity}
+              />
             }
           />
+
+          {/* NYTT: tillfällig kassa-sida. Den byggs på riktigt i ett senare steg. */}
+          <Route path="/checkout" element={<p>Kassan byggs i nästa steg.</p>} />
         </Routes>
       </main>
     </>
