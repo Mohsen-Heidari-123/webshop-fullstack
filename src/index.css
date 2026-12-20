@@ -497,3 +497,76 @@ body {
   opacity: 0.6;
   cursor: not-allowed;
 }
+
+/* ---------- Kassan ---------- */
+.checkout-form {
+  flex: 999 1 460px;          /* tar nästan all ledig plats, som listan i varukorgen */
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 16px;
+}
+
+.checkout-form h2 {
+  font-size: 20px;
+}
+
+/* Fälten ligger i ett rutnät med två kolumner som blir en kolumn i mobilen. */
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+/* Ett brett fält tar hela raden. */
+.field-wide {
+  grid-column: 1 / -1;
+}
+
+/* ---------- Tack-sidan ---------- */
+.thanks-card {
+  max-width: 520px;
+  margin: 32px auto;
+  padding: 36px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 16px;
+}
+
+.thanks-card h1 {
+  font-size: 30px;
+}
+
+.thanks-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #34d399;
+  color: #0f172a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.thanks-total {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 16px;
+  background: #0f172a;
+  border-radius: 12px;
+}
+
+.thanks-button {
+  width: 100%;
+}

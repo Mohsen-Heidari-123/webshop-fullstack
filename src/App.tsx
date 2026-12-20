@@ -10,9 +10,13 @@ import Header from "./components/Header";
 import SearchBar from "./components/SearchBar";
 import ProductList from "./components/ProductList";
 import Cart from "./components/Cart";
-// NYTT: rutan som visas när man lägger något i korgen.
+// Rutan som visas när man lägger något i korgen.
 import Toast from "./components/Toast";
 import LoginPage from "./pages/LoginPage";
+// NYTT: kassan och tack-sidan.
+import CheckoutPage from "./pages/CheckoutPage";
+import ThanksPage from "./pages/ThanksPage";
+
 // Läser sparad korg från localStorage. Samma idé som loadCart i vanilla.
 function loadCart(): CartItem[] {
   const saved = localStorage.getItem("cart");
@@ -39,7 +43,7 @@ function App() {
   // STATE 5: ett felmeddelande, eller null om allt gick bra.
   const [error, setError] = useState<string | null>(null);
 
-  // NYTT STATE 6: produkten som just lades till (visas i Toast-rutan).
+  // STATE 6: produkten som just lades till (visas i Toast-rutan).
   // null = ingen ruta visas.
   const [notice, setNotice] = useState<{ name: string } | null>(null);
 
@@ -82,7 +86,7 @@ function App() {
     localStorage.setItem("cart", JSON.stringify(cart));
   }, [cart]);
 
-  // NYTT: stäng Toast-rutan automatiskt efter 4 sekunder.
+  // Stäng Toast-rutan automatiskt efter 4 sekunder.
   // Körs varje gång notice ändras.
   useEffect(() => {
     // Ingen ruta visas: inget att göra.
@@ -122,12 +126,12 @@ function App() {
       return [...previous, { ...product, quantity: 1 }];
     });
 
-    // NYTT: visa rutan "... lades i varukorgen".
+    // Visa rutan "... lades i varukorgen".
     // Ett nytt objekt varje gång gör att timern startar om.
     setNotice({ name: product.name });
   }
 
-  // NYTT: ändra antalet på en rad. change är 1 (plus) eller -1 (minus).
+  // Ändra antalet på en rad. change är 1 (plus) eller -1 (minus).
   function changeQuantity(id: number, change: number) {
     setCart((previous) =>
       previous
@@ -146,6 +150,11 @@ function App() {
     setCart((previous) => previous.filter((item) => item.id !== id));
   }
 
+  // NYTT: töm hela korgen. Anropas av kassan när ordern är lagd.
+  function clearCart() {
+    setCart([]);
+  }
+
   // Räknas ut varje gång sidan ritas. Behöver inte sparas som state.
   const count = cart.reduce((sum, item) => sum + item.quantity, 0);
   const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
@@ -155,7 +164,7 @@ function App() {
       {/* Headern ligger utanför Routes, så den syns på ALLA sidor. */}
       <Header count={count} />
 
-      {/* NYTT: Toast ligger också utanför Routes. Visas bara om notice finns. */}
+      {/* Toast ligger också utanför Routes. Visas bara om notice finns. */}
       {notice && (
         <Toast productName={notice.name} onClose={() => setNotice(null)} />
       )}
@@ -195,15 +204,19 @@ function App() {
             }
           />
 
-
-          {/* NYTT: inloggnings- och registreringssidan. */}
+          {/* Inloggnings- och registreringssidan. */}
           <Route path="/login" element={<LoginPage />} />
 
-          {/* NYTT: tillfällig kassa-sida. Den byggs på riktigt i ett senare steg. */}
-          <Route path="/checkout" element={<p>Kassan byggs i nästa steg.</p>} />
-          
-          {/* NYTT: tillfällig kassa-sida. Den byggs på riktigt i ett senare steg. */}
-          <Route path="/checkout" element={<p>Kassan byggs i nästa steg.</p>} />
+          {/* NYTT: kassan på riktigt. onOrderPlaced tömmer korgen när ordern är lagd. */}
+          <Route
+            path="/checkout"
+            element={
+              <CheckoutPage items={cart} total={total} onOrderPlaced={clearCart} />
+            }
+          />
+
+          {/* NYTT: tack-sidan. :orderId är en variabel del av adressen. */}
+          <Route path="/thanks/:orderId" element={<ThanksPage />} />
         </Routes>
       </main>
     </>
