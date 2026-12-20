@@ -16,7 +16,10 @@ import LoginPage from "./pages/LoginPage";
 // NYTT: kassan och tack-sidan.
 import CheckoutPage from "./pages/CheckoutPage";
 import ThanksPage from "./pages/ThanksPage";
-
+// NYTT: adminsidan.
+import AdminPage from "./pages/AdminPage";
+// NYTT: sidan där kunden ser sina ordrar.
+import OrdersPage from "./pages/OrdersPage";
 // Läser sparad korg från localStorage. Samma idé som loadCart i vanilla.
 function loadCart(): CartItem[] {
   const saved = localStorage.getItem("cart");
@@ -217,6 +220,13 @@ function App() {
 
           {/* NYTT: tack-sidan. :orderId är en variabel del av adressen. */}
           <Route path="/thanks/:orderId" element={<ThanksPage />} />
+                    {/* NYTT: adminsidan. Får produktlistan och setProducts så att startsidan uppdateras direkt. */}
+                      {/* NYTT: kundens orderhistorik. */}
+          <Route path="/orders" element={<OrdersPage />} />        
+          <Route
+            path="/admin"
+            element={<AdminPage products={products} setProducts={setProducts} />}
+          />
         </Routes>
       </main>
     </>

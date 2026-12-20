@@ -1,7 +1,7 @@
 // Link kommer från react-router-dom. Det är som en <a>-tagg,
 // men sidan laddas inte om när man klickar.
 import { Link } from "react-router-dom";
-// NYTT: hämtar inloggningen (vem som är inloggad, och logout-funktionen).
+// Hämtar inloggningen (vem som är inloggad, om hen är admin, och logout-funktionen).
 import { useAuth } from "../context/AuthContext";
 
 // Props = värden som en komponent får utifrån, från sin förälder (App).
@@ -14,8 +14,9 @@ type HeaderProps = {
 // Namnet MÅSTE börja med stor bokstav.
 // { count } plockar ut count ur props.
 function Header({ count }: HeaderProps) {
-  // NYTT: user är null om ingen är inloggad.
-  const { user, logout } = useAuth();
+  // user är null om ingen är inloggad.
+  // isAdmin är true om den inloggade har rollen admin.
+  const { user, isAdmin, logout } = useAuth();
 
   return (
     <header className="header">
@@ -25,9 +26,20 @@ function Header({ count }: HeaderProps) {
       </Link>
 
       <nav className="header-nav">
-        {/* NYTT: är användaren inloggad visas e-post och Logga ut, annars Logga in. */}
+        {/* Länken till adminsidan visas bara för admin. */}
+        {isAdmin && (
+          <Link to="/admin" className="login-link">
+            Admin
+          </Link>
+        )}
+
+        {/* Är användaren inloggad visas Mina ordrar, e-post och Logga ut, annars Logga in. */}
         {user ? (
           <>
+            {/* NYTT: länk till orderhistoriken. */}
+            <Link to="/orders" className="login-link">
+              Mina ordrar
+            </Link>
             <span className="user-email">{user.email}</span>
             <button className="logout-button" onClick={logout}>
               Logga ut

@@ -80,7 +80,7 @@ function LoginPage() {
       const data = await sendAuth("/auth/login");
 
       // Spara token och e-post, och gå till startsidan.
-      login({ email: data.email, token: data.token });
+      login({ email: data.email, token: data.token, role: data.role });
       navigate("/");
     } catch (err) {
       // err är det Error vi kastade ovan. Visa dess text.
