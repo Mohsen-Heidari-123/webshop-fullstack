@@ -1,54 +1,73 @@
-# React + TypeScript + Vite
+# GameZone: webbshop (React + TypeScript)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Frontend till webbshopen **GameZone**, en gamingbutik med produkter, varukorg, kassa, inloggning och adminsida.
 
-Currently, two official plugins are available:
+API och databas finns här: [webshop-api](https://github.com/Mohsen-Heidari-123/webshop-api)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Funktioner
 
-## Expanding the ESLint configuration
+- Produktlista som hämtas från API:t, med sökfält
+- Varukorg med ändra antal, ta bort och totalsumma (sparas i webbläsaren)
+- Kassa där en inloggad kund lägger sin beställning
+- Registrering och inloggning (JWT)
+- Tack-sida med ordernummer
+- "Mina ordrar": kundens orderhistorik
+- Adminsida där admin lägger till, ändrar och tar bort produkter
+- Meddelanderuta när något läggs i varukorgen
+- Responsiv design
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Teknik
 
-```js
-export default tseslint.config({
-  extends: [
-    // Remove ...tseslint.configs.recommended and replace with this
-    ...tseslint.configs.recommendedTypeChecked,
-    // Alternatively, use this for stricter rules
-    ...tseslint.configs.strictTypeChecked,
-    // Optionally, add this for stylistic rules
-    ...tseslint.configs.stylisticTypeChecked,
-  ],
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+React 19, TypeScript, Vite, React Router, Context API (inloggning), CSS
+
+## Kom igång
+
+Du behöver Node.js 20 eller senare och en körande [webshop-api](https://github.com/Mohsen-Heidari-123/webshop-api).
+
+1. Installera paket:
+
+   ```
+   npm install
+   ```
+
+2. (Valfritt) Om API:t inte körs på `http://localhost:3000`: kopiera `.env.example` till `.env.local` och ändra `VITE_API_URL`.
+
+3. Starta:
+
+   ```
+   npm run dev
+   ```
+
+   Öppna adressen som visas i terminalen, vanligtvis `http://localhost:5173`.
+
+## Sidor
+
+| Adress | Sida | Åtkomst |
+|---|---|---|
+| `/` | Produkter | Alla |
+| `/cart` | Varukorg | Alla |
+| `/login` | Logga in / skapa konto | Alla |
+| `/checkout` | Kassa | Inloggad |
+| `/thanks/:orderId` | Tack-sida | Efter köp |
+| `/orders` | Mina ordrar | Inloggad |
+| `/admin` | Hantera produkter | Admin |
+
+## Projektstruktur
+
+```
+src/
+  components/   Header, ProductList, ProductCard, SearchBar, Cart, Toast
+  pages/        LoginPage, CheckoutPage, ThanksPage, OrdersPage, AdminPage
+  context/      AuthContext (inloggning och roll)
+  config.ts     API-adressen
+  types.ts      TypeScript-typer
+  App.tsx       sidor (routes) och varukorgens logik
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Vad jag lärde mig
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default tseslint.config({
-  plugins: {
-    // Add the react-x and react-dom plugins
-    'react-x': reactX,
-    'react-dom': reactDom,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended typescript rules
-    ...reactX.configs['recommended-typescript'].rules,
-    ...reactDom.configs.recommended.rules,
-  },
-})
-```
+- Dela upp ett gränssnitt i komponenter med props och state
+- Hämta data med `fetch`, `async/await` och hantera laddning och fel
+- Routing med React Router, inklusive skyddade sidor
+- Hantera inloggning med Context API och JWT
+- Samarbete mellan frontend och ett eget API med MySQL
