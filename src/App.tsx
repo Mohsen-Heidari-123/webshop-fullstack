@@ -18,6 +18,7 @@ import CheckoutPage from "./pages/CheckoutPage";
 import ThanksPage from "./pages/ThanksPage";
 // NYTT: adminsidan.
 import AdminPage from "./pages/AdminPage";
+import { API_URL } from "./config";
 // NYTT: sidan där kunden ser sina ordrar.
 import OrdersPage from "./pages/OrdersPage";
 // Läser sparad korg från localStorage. Samma idé som loadCart i vanilla.
@@ -58,8 +59,7 @@ function App() {
     async function fetchProducts() {
       try {
         // await = vänta tills servern har svarat.
-        const response = await fetch("http://localhost:3000/products");
-
+        const response = await fetch(API_URL + "/products");
         // response.ok är false om servern svarade med fel (till exempel 500).
         if (!response.ok) {
           throw new Error("Servern svarade med fel");

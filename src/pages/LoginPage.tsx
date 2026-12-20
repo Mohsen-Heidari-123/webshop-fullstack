@@ -3,9 +3,8 @@ import type { FormEvent } from "react";
 // useNavigate = skickar användaren till en annan sida med kod.
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { API_URL } from "../config";
 
-// Adressen till API:t på ett ställe, så att den är lätt att byta senare.
-const API_URL = "http://localhost:3000";
 
 function LoginPage() {
   const { login } = useAuth();

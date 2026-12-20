@@ -3,9 +3,7 @@ import type { FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import type { Product } from "../types";
-
-// Adressen till API:t på ett ställe.
-const API_URL = "http://localhost:3000";
+import { API_URL } from "../config";
 
 // Adminsidan får produktlistan och funktionen som ändrar den från App.
 // Då uppdateras startsidan direkt när admin ändrar något.

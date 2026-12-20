@@ -1,9 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-
-// Adressen till API:t på ett ställe.
-const API_URL = "http://localhost:3000";
+import { API_URL } from "../config";
 
 // Så här ser en order ut när API:t skickar den.
 type Order = {

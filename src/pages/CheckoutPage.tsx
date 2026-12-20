@@ -3,9 +3,7 @@ import type { FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import type { CartItem } from "../types";
-
-// Adressen till API:t på ett ställe.
-const API_URL = "http://localhost:3000";
+import { API_URL } from "../config";
 
 // Kassan får: korgens rader, totalsumman och en funktion som tömmer korgen.
 type CheckoutPageProps = {
